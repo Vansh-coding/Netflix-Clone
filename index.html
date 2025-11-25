@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone - HTML/CSS Only</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .movie-row {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .movie-row::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.8) 100%);
+        }
+
+        .btn-primary {
+            background-color: #e50914;
+        }
+        .btn-primary:hover {
+            background-color: #f40612;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        
+        .movie-card img {
+            width: 224px;
+            height: 336px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <header class="fixed top-0 left-0 w-full z-20 bg-black bg-opacity-70 backdrop-blur-sm shadow-lg">
+        <nav class="flex justify-between items-center p-4 md:px-12">
+            <div class="text-4xl font-black text-red-600 cursor-pointer">
+                NETFLIX
+            </div>
+            
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#" class="hover:text-gray-300 transition duration-300">Home</a>
+                <a href="#" class="hover:text-gray-300 transition duration-300">TV Shows</a>
+                <a href="#" class="hover:text-gray-300 transition duration-300">Movies</a>
+                <a href="#" class="hover:text-gray-300 transition duration-300">My List</a>
+            </div>
+
+            <a href="#" class="text-sm font-medium btn-primary py-1.5 px-4 rounded transition duration-300 shadow-md hover:shadow-lg">
+                Sign In
+            </a>
+        </nav>
+    </header>
+
+    <div class="relative h-[80vh] md:h-[95vh] pt-[60px]">
+        <div class="absolute inset-0">
+            <img src="https://wallpapers.com/images/hd/stranger-things-season-4-collage-xcivqxl9u8kio4ga.jpg" 
+                 alt="Stranger Things " class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="relative z-10 flex flex-col justify-center h-full px-4 md:px-16">
+            <h1 class="text-5xl md:text-7xl font-extrabold max-w-lg mb-4 leading-tight">
+                Stranger Things
+            </h1>
+            <p class="text-xl md:text-2xl max-w-xl mb-8 text-gray-200">
+                When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.
+            </p>
+            
+            <div class="flex space-x-4">
+                <a href="#" class="flex items-center bg-white text-black font-bold py-3 px-6 rounded-lg transition duration-300 hover:bg-opacity-80 shadow-2xl">
+                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                    Play
+                </a>
+                <a href="#" class="flex items-center bg-gray-500 bg-opacity-50 text-white font-bold py-3 px-6 rounded-lg transition duration-300 hover:bg-opacity-70">
+                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    More Info
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main class="py-10 -mt-10 md:-mt-16 relative z-10">
+        
+        <section class="mb-8 px-4 md:px-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Trending Now</h2>
+            <div class="movie-row flex overflow-x-scroll space-x-4 pb-4">
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://images-cdn.ubuy.vn/6601d4d7d689c7218f4144f5-the-witcher-poster-print-11-x-17.jpg" 
+                         alt="The Witcher Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://deadline.com/wp-content/uploads/2024/01/MCDDUPA_WB017.jpg?w=800" 
+                         alt="Dune Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://i.pinimg.com/170x/d8/a2/84/d8a28448a321ebde9acc9f209a6ab60f.jpg" 
+                         alt="Squid Game Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://m.media-amazon.com/images/M/MV5BZGQwNDdhODAtY2Y0Ni00YzFhLTk1OGUtY2RkMDAzNzBmZjAxXkEyXkFqcGc@._V1_.jpg" 
+                         alt="Extraction 2 Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://wallpapers.com/images/hd/red-notice-poster-6ozikz8sp5oy4hr9.jpg" 
+                         alt="Red Notice Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://i.pinimg.com/736x/4e/50/d5/4e50d5dc2439aa12603d55e79c224617.jpg" 
+                         alt="Bird Box Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQU5KHeIgGlMGPq2vIPGAfPl7iz7Fy2xjeRHw&s" 
+                         alt="Don't Look Up Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://m.media-amazon.com/images/M/MV5BOTBmYTQ0NjctMjkxNi00NmE3LWJmNWEtODBkMDdmOGUzZjgyXkEyXkFqcGc@._V1_.jpg" 
+                         alt="The Gray Man Poster" class="rounded-lg shadow-xl">
+                </a>
+            </div>
+        </section>
+
+        <section class="mb-8 px-4 md:px-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Sci-Fi & Fantasy</h2>
+            <div class="movie-row flex overflow-x-scroll space-x-4 pb-4">
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://m.media-amazon.com/images/I/61wrhEawgQL.jpg" 
+                         alt="Interstellar Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://rukminim2.flixcart.com/image/480/480/jmxrwy80/poster/t/f/z/medium-wall-poster-arrival-amy-adams-hd-quality-movie-poster-original-imaf9qhgpg64zavy.jpeg?q=90" 
+                         alt="Arrival Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://m.media-amazon.com/images/I/61tjn9zjaaL._AC_UF894,1000_QL80_.jpg" 
+                         alt="Blade Runner 2049 Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://m.media-amazon.com/images/I/91vwVHABnZL._AC_UF894,1000_QL80_.jpg" 
+                         alt="Avatar Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://www.tallengestore.com/cdn/shop/products/Art_Poster_-_The_Martian_-_Hollywood_Collection_c1d7dd8f-9ceb-49d0-90d5-d3dd10b40847.jpg?v=1481890099" 
+                         alt="The Martian Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://m.media-amazon.com/images/I/81S96Wgv1cL._AC_UF894,1000_QL80_.jpg" 
+                         alt="Star Wars: The Force Awakens Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://i.pinimg.com/736x/b6/66/73/b66673acc76ad8d881534e4c522f8c3a.jpg" 
+                         alt="Guardians of the Galaxy Vol. 3 Poster" class="rounded-lg shadow-xl">
+                </a>
+                <a href="#" class="movie-card flex-shrink-0 transform transition duration-500 ease-in-out hover:scale-105">
+                    <img src="https://i.pinimg.com/736x/46/1f/17/461f1790130dd8a619c65cf8ebac949c.jpg" 
+                         alt="The Hobbit: An Unexpected Journey Poster" class="rounded-lg shadow-xl">
+                </a>
+            </div>
+        </section>
+
+        <footer class="text-center py-10 text-gray-400 text-sm border-t border-gray-800 mt-12">
+            <p>&copy; Netflix Clone.</p>
+        </footer>
+
+    </main>
+</body>
+</html>
